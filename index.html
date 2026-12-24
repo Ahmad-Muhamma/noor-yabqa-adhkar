@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نورٌ يبقى — أذكار بصوت أحمد | صدقة جارية</title>
+<meta name="description" content="أذكار بصوت أحمد — اذكروني بدعوة بظهر الغيب. مسبحة تفاعلية وأذكار الصباح والمساء وآية لقلبك وحاسبة زكاة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#052019; --bg2:#083128; --card:rgba(255,255,255,.045); --card2:rgba(255,255,255,.08);
+  --gold:#c9a45c; --gold2:#e8cf9a; --ink:#f3ecd9; --muted:#b9c4b4; --line:rgba(201,164,92,.35);
+  --accent:#2e8b74; --shadow:0 18px 50px rgba(0,0,0,.45);
+}
+html[data-theme="light"]{
+  --bg:#f6f1e3; --bg2:#efe6cf; --card:rgba(255,255,255,.75); --card2:#fff;
+  --gold:#9a7a33; --gold2:#7c5f22; --ink:#17352b; --muted:#5a6b5e; --line:rgba(154,122,51,.4);
+  --accent:#17755c; --shadow:0 18px 40px rgba(90,70,20,.18);
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:radial-gradient(1200px 700px at 50% -10%,var(--bg2),var(--bg) 60%);color:var(--ink);min-height:100vh;overflow-x:hidden}
+#stars{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.8}
+.pattern{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.05;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23c9a45c' stroke-width='1.4'%3E%3Cpath d='M48 6 L60 36 L90 48 L60 60 L48 90 L36 60 L6 48 L36 36 Z'/%3E%3Ccircle cx='48' cy='48' r='10'/%3E%3Cpath d='M6 6 L24 24 M90 6 L72 24 M6 90 L24 72 M90 90 L72 72'/%3E%3C/g%3E%3C/svg%3E");}
+main{position:relative;z-index:1;max-width:880px;margin:0 auto;padding:0 16px 70px}
+header.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 4px;backdrop-filter:blur(10px)}
+.brand{font-family:'Amiri',serif;font-weight:700;font-size:1.35rem;color:var(--gold2)}
+.brand small{display:block;font-family:'Cairo';font-size:.68rem;color:var(--muted);font-weight:600;letter-spacing:.04em}
+.iconbtn{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:9px 16px;font-family:inherit;font-weight:700;cursor:pointer;font-size:.9rem}
+.iconbtn:active{transform:scale(.97)}
+.hero{text-align:center;padding:44px 8px 10px}
+.hero .bismillah{font-family:'Amiri',serif;font-size:1.5rem;color:var(--gold2)}
+.hero h1{font-family:'Amiri',serif;font-size:clamp(3rem,11vw,5.2rem);margin:.1em 0 .05em;line-height:1.15;
+ background:linear-gradient(180deg,var(--gold2),var(--gold) 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{font-size:1.12rem;font-weight:700}
+.hero .aya{font-family:'Amiri',serif;font-size:1.35rem;line-height:2;color:var(--ink);max-width:640px;margin:18px auto 4px}
+.hero .src{color:var(--muted);font-size:.85rem}
+.orn{display:flex;align-items:center;gap:12px;justify-content:center;margin:20px auto;color:var(--gold)}
+.orn::before,.orn::after{content:"";height:1px;width:90px;background:linear-gradient(90deg,transparent,var(--gold))}
+.orn::after{background:linear-gradient(90deg,var(--gold),transparent)}
+section{margin-top:38px}
+h2{font-family:'Amiri',serif;font-size:1.9rem;color:var(--gold2);margin:0 0 4px;text-align:center}
+.lead{text-align:center;color:var(--muted);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:22px;box-shadow:var(--shadow)}
+.ringwrap{position:relative;width:min(340px,86vw);margin:6px auto 0;aspect-ratio:1}
+.ringwrap svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:var(--card2);stroke-width:10}
+.ring-fg{fill:none;stroke:url(#goldgrad);stroke-width:10;stroke-linecap:round;transition:stroke-dashoffset .45s ease}
+.ring-center{position:absolute;inset:10%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px;padding:10px}
+#dhikrText{font-family:'Amiri',serif;font-weight:700;font-size:clamp(1.4rem,5.8vw,1.95rem);line-height:1.55}
+#dhikrNote{color:var(--muted);font-size:.82rem;font-weight:600}
+#countNum{font-size:2.5rem;font-weight:900;color:var(--gold2);line-height:1.1;font-variant-numeric:tabular-nums}
+#countOf{color:var(--muted);font-weight:700}
+.virtue{max-width:640px;margin:16px auto 0;text-align:center;font-family:'Amiri',serif;font-size:1.12rem;line-height:1.9;color:var(--ink);background:var(--card);border:1px dashed var(--line);border-radius:18px;padding:12px 16px;display:none}
+.virtue.show{display:block;animation:fade .5s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.controls{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:13px 24px;font-family:inherit;font-size:1rem;font-weight:800;cursor:pointer;min-height:52px}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#241a05;border-color:transparent;padding:14px 34px;font-size:1.1rem}
+.btn.on{background:var(--accent);color:#fff;border-color:transparent}
+.bigcount{display:block;width:min(420px,100%);margin:18px auto 0;padding:20px;border-radius:22px;border:1px solid var(--line);
+ background:radial-gradient(300px 120px at 50% 0%,var(--card2),var(--card));color:var(--gold2);
+ font-family:'Amiri',serif;font-size:1.5rem;font-weight:700;cursor:pointer;min-height:76px}
+.bigcount:active{transform:scale(.985)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.chip{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:9px 18px;font-family:inherit;font-weight:800;cursor:pointer;min-height:44px}
+.chip.on{background:var(--gold);color:#241a05;border-color:transparent}
+.chip input{width:74px;background:transparent;border:none;color:inherit;font:inherit;text-align:center;outline:none}
+.dhikrlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:18px}
+.ditem{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:18px;padding:14px 10px;font-family:'Amiri',serif;font-size:1.08rem;font-weight:700;cursor:pointer;line-height:1.6;min-height:74px}
+.ditem small{display:block;font-family:'Cairo';font-size:.72rem;color:var(--muted);font-weight:700}
+.ditem.on{border-color:var(--gold);background:var(--card2);box-shadow:inset 0 0 0 1px var(--gold)}
+.total{text-align:center;color:var(--muted);font-weight:700;margin-top:16px}
+.total b{color:var(--gold2);font-size:1.15rem}
+.tabs{display:flex;gap:8px;justify-content:center;margin-bottom:16px;flex-wrap:wrap}
+.azkar{display:grid;gap:12px}
+.zikr{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px}
+.zikr p{font-family:'Amiri',serif;font-size:1.22rem;line-height:2;margin:0 0 10px}
+.zikr .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.zikr .src{color:var(--muted);font-size:.8rem;font-weight:700}
+.tapbtn{border:none;border-radius:999px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#241a05;font-family:inherit;font-weight:900;padding:12px 22px;cursor:pointer;min-width:118px;min-height:50px;font-size:1rem}
+.tapbtn.done{background:var(--accent);color:#fff}
+.tapbtn:active{transform:scale(.96)}
+.moods{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.aya-box{text-align:center;margin-top:18px;padding:26px 18px}
+.aya-box .txt{font-family:'Amiri',serif;font-size:clamp(1.5rem,5.6vw,2.1rem);line-height:2.1}
+.aya-box .ref{color:var(--gold2);font-weight:800;margin-top:8px}
+.aya-box .msg{color:var(--muted);margin-top:6px;line-height:1.9}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+label.f{display:block;font-weight:800;margin:12px 0 6px}
+input.num{width:100%;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-size:1.1rem;font-weight:700}
+.result{margin-top:16px;background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:14px 16px;line-height:1.9;font-weight:700}
+.result b{color:var(--gold2);font-size:1.3rem}
+.note{color:var(--muted);font-size:.85rem;line-height:1.8;margin-top:10px}
+footer{text-align:center;margin-top:54px;color:var(--muted);line-height:2}
+footer .dua{font-family:'Amiri',serif;font-size:1.3rem;color:var(--ink)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--gold);color:#241a05;font-weight:900;padding:13px 26px;border-radius:999px;z-index:50;transition:transform .35s ease;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%)}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="pattern" aria-hidden="true"></div>
+<main>
+<header class="top">
+  <div class="brand">نورٌ يبقى<small>صدقة جارية</small></div>
+  <div style="display:flex;gap:8px">
+    <button class="iconbtn" id="themeBtn" aria-label="الوضع الليلي والنهاري">☀️ نهاري</button>
+    <button class="iconbtn" id="shareBtn">مشاركة الأجر</button>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+  <h1>نورٌ يبقى</h1>
+  <div class="sub">أذكار بصوت أحمد — اذكروني بدعوةٍ بظهر الغيب</div>
+  <p class="aya">﴿فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ﴾</p>
+  <div class="src">سورة البقرة — الآية ١٥٢</div>
+  <div class="orn">✦</div>
+  <p style="color:var(--muted);max-width:600px;margin:0 auto;line-height:1.9">كلُّ ذكرٍ تردّده هنا بصوتي، لك أجرُه بإذن الله، ولي منه دعوةٌ من قلبك. اجعلها صدقةً جارية تنتقل من يدٍ إلى يد.</p>
+</div>
+
+<section id="masbaha">
+  <h2>المسبحة</h2>
+  <p class="lead">شغّل، وردّد مع الصوت… والعدّاد يمشي معك عدّةً عدّة</p>
+  <div class="card">
+    <div class="ringwrap">
+      <svg viewBox="0 0 300 300" aria-hidden="true">
+        <defs><linearGradient id="goldgrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#e8cf9a"/><stop offset="1" stop-color="#c9a45c"/>
+        </linearGradient></defs>
+        <circle class="ring-bg" cx="150" cy="150" r="138"></circle>
+        <circle class="ring-fg" id="ring" cx="150" cy="150" r="138"></circle>
+      </svg>
+      <div class="ring-center">
+        <div id="dhikrText">سبحان الله وبحمده، سبحان الله العظيم</div>
+        <div id="dhikrNote">بصوت أحمد</div>
+        <div id="countNum">0</div>
+        <div id="countOf">من 33</div>
+      </div>
+    </div>
+    <div class="virtue" id="virtue"></div>
+    <button class="bigcount" id="tapBtn">اضغط للعدّ يدويًا</button>
+    <div class="controls">
+      <button class="btn" id="prevBtn">⟩ السابق</button>
+      <button class="btn primary" id="playBtn">▶ شغّل بصوت أحمد</button>
+      <button class="btn" id="nextBtn">التالي ⟨</button>
+    </div>
+    <div class="controls">
+      <button class="btn" id="sessionBtn">جلسة كاملة: انتقال تلقائي</button>
+      <button class="btn" id="soundBtn">الصوت: يعمل</button>
+      <button class="btn" id="resetBtn">تصفير العدّاد</button>
+    </div>
+    <div class="chips" id="targetChips">
+      <button class="chip on" data-t="33">33</button>
+      <button class="chip" data-t="100">100</button>
+      <button class="chip" data-t="500">500</button>
+      <span class="chip"><input id="customTarget" type="number" min="1" max="100000" placeholder="مخصص" inputmode="numeric"></span>
+    </div>
+    <div class="dhikrlist" id="dhikrList"></div>
+    <p class="total">مجموع أذكارك من هذا الموقع: <b id="lifetime">0</b> ذكرًا — تقبّل الله منك</p>
+  </div>
+</section>
+
+<section id="sabah">
+  <h2>أذكار الصباح والمساء</h2>
+  <p class="lead">اضغط الزر مع كل مرة، ويُحفظ تقدّمك على جهازك</p>
+  <div class="tabs">
+    <button class="chip on" data-tab="morning">☀️ الصباح</button>
+    <button class="chip" data-tab="evening">🌙 المساء</button>
+    <button class="chip" id="resetAzkar">تصفير اليوم</button>
+  </div>
+  <div class="azkar" id="azkarList"></div>
+</section>
+
+<section id="aya">
+  <h2>آيةٌ لقلبك</h2>
+  <p class="lead">كيف حال قلبك الآن؟</p>
+  <div class="moods" id="moods"></div>
+  <div class="card aya-box">
+    <div class="txt" id="ayaTxt">﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾</div>
+    <div class="ref" id="ayaRef">سورة الرعد — الآية ٢٨</div>
+    <div class="msg" id="ayaMsg">خذ نفسًا عميقًا، وردّد ذكرًا واحدًا ببطء… قلبك سيهدأ بإذن الله.</div>
+  </div>
+</section>
+
+<section>
+  <div class="grid2">
+    <div class="card">
+      <h2 style="font-size:1.55rem">حاسبة زكاة المال</h2>
+      <label class="f" for="zMoney">مالك الخاضع للزكاة (بالجنيه)</label>
+      <input class="num" id="zMoney" type="number" min="0" inputmode="decimal" placeholder="مثال: 200000">
+      <label class="f" for="zGold">سعر جرام الذهب عيار 21 اليوم (اختياري لحساب النصاب)</label>
+      <input class="num" id="zGold" type="number" min="0" inputmode="decimal" placeholder="مثال: 4000">
+      <div class="result" id="zResult">أدخل مالك لتظهر زكاتك: ربع العُشر (2.5٪) إذا بلغ النصاب وحال عليه الحول.</div>
+      <p class="note">حاسبة إرشادية مبسّطة: النصاب ≈ قيمة 85 جرام ذهب. للحالات الخاصة (ديون، عروض تجارة، ذهب) اسأل أهل العلم.</p>
+    </div>
+    <div class="card" style="text-align:center">
+      <h2 style="font-size:1.55rem">الصلاة على النبي ﷺ</h2>
+      <p class="lead" id="fridayNote">«إنَّ من أفضل أيامكم يوم الجمعة، فأكثروا عليَّ من الصلاة فيه» — رواه أبو داود</p>
+      <div style="font-family:'Amiri',serif;font-size:1.6rem;line-height:1.9">اللهم صلِّ وسلِّم وبارك<br>على نبينا محمد</div>
+      <div id="salawatNum" style="font-size:2.6rem;font-weight:900;color:var(--gold2)">0</div>
+      <button class="bigcount" id="salawatBtn" style="margin-top:6px">صلِّ على النبي ﷺ</button>
+      <div class="chips">
+        <button class="chip on" data-s="100">الهدف 100</button>
+        <button class="chip" data-s="1000">الهدف 1000</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="orn">✦</div>
+  <p class="dua">اللهم اجعل هذا العمل صدقةً جاريةً لأحمد ووالديه،<br>وانفع به كلَّ من ذكَرَك بسببه</p>
+  <p>شارك الرابط مع من تحب، فالدالُّ على الخير كفاعله<br>ولا تنسَ أحمد من دعوةٍ بظهر الغيب</p>
+  <button class="btn primary" id="shareBtn2">انسخ الرابط وشارك الأجر</button>
+</footer>
+</main>
+<div class="toast" id="toast"></div>
+<audio id="player" preload="none"></audio>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const store={get(k,d){try{const v=localStorage.getItem('noor-'+k);return v?JSON.parse(v):d}catch(e){return d}},
+             set(k,v){try{localStorage.setItem('noor-'+k,JSON.stringify(v))}catch(e){}}};
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2600)}
+const fmt=n=>n.toLocaleString('ar-EG-u-nu-latn');
+
+const ADHKAR=[
+ {id:'subhan-azim',text:'سبحان الله وبحمده، سبحان الله العظيم',audio:'audio/subhanallahi-wa-bihamdihil-azim.mp3',target:33,
+  virtue:'«كلمتان خفيفتان على اللسان، ثقيلتان في الميزان، حبيبتان إلى الرحمن: سبحان الله وبحمده، سبحان الله العظيم» — متفق عليه'},
+ {id:'subhan',text:'سبحان الله',audio:'audio/subhanallah.mp3',target:33,
+  virtue:'«لأن أقول: سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر، أحبُّ إليَّ مما طلعت عليه الشمس» — رواه مسلم'},
+ {id:'hamd',text:'الحمد لله',audio:'audio/alhamdulillah.mp3',target:33,
+  virtue:'«الحمد لله تملأ الميزان، وسبحان الله والحمد لله تملآن ما بين السماوات والأرض» — رواه مسلم'},
+ {id:'akbar',text:'الله أكبر',audio:'audio/allahu-akbar.mp3',target:33,
+  virtue:'«لأن أقول: سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر، أحبُّ إليَّ مما طلعت عليه الشمس» — رواه مسلم'},
+ {id:'tahlil',text:'لا إله إلا الله',audio:'audio/la-ilaha-illallah.mp3',target:100,
+  virtue:'«أفضل الذكر: لا إله إلا الله» — رواه الترمذي'},
+ {id:'hawla',text:'لا حول ولا قوة إلا بالله',audio:'audio/la-hawla-wa-la-quwwata-illa-billah.mp3',target:33,
+  virtue:'«ألا أدلُّك على كنزٍ من كنوز الجنة؟ لا حول ولا قوة إلا بالله» — متفق عليه'},
+ {id:'istighfar',text:'أستغفر الله العظيم وأتوب إليه',audio:'audio/astaghfirullah-al-azim-wa-atubu-ilayh.mp3',target:100,
+  virtue:'﴿فَقُلْتُ اسْتَغْفِرُوا رَبَّكُمْ إِنَّهُ كَانَ غَفَّارًا ۝ يُرْسِلِ السَّمَاءَ عَلَيْكُم مِّدْرَارًا﴾ — سورة نوح'},
+ {id:'istighfar2',text:'أستغفر الله العظيم',audio:'audio/astaghfirullah-al-azim.mp3',target:100,
+  virtue:'«والله إني لأستغفر الله وأتوب إليه في اليوم أكثر من سبعين مرة» — رواه البخاري'},
+ {id:'hamd-rabb',text:'الحمد لله رب العالمين',audio:'audio/alhamdulillahi-rabbil-alamin.mp3',target:33,
+  virtue:'أول ما يُفتتح به كتاب الله، وآخر دعوى أهل الجنة: ﴿وَآخِرُ دَعْوَاهُمْ أَنِ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ﴾ — يونس ١٠'},
+ {id:'salawat',text:'اللهم صلِّ وسلِّم على نبينا محمد',audio:null,target:100,
+  virtue:'«من صلَّى عليَّ صلاةً صلَّى الله عليه بها عشرًا» — رواه مسلم. (عدّاد نصي — بانتظار تسجيل أحمد بصوته)'},
+];
+let idx=store.get('idx',0), counts=store.get('counts',{}), targets=store.get('targets',{});
+let playing=false, session=false, soundOn=store.get('sound',true), timer=null, lifetime=store.get('lifetime',0);
+const player=$('#player');
+const cur=()=>ADHKAR[idx];
+const target=()=>targets[cur().id]||cur().target;
+const count=()=>counts[cur().id]||0;
+
+function renderList(){
+  $('#dhikrList').innerHTML=ADHKAR.map((d,i)=>
+    `<button class="ditem ${i===idx?'on':''}" data-i="${i}">${d.text}<small>${d.audio?'🎙 بصوت أحمد':'عدّاد نصي'}${counts[d.id]?' • '+fmt(counts[d.id]):''}</small></button>`).join('');
+  $$('#dhikrList .ditem').forEach(b=>b.onclick=()=>select(+b.dataset.i,true));
+}
+function render(){
+  const d=cur(),c=count(),t=target();
+  $('#dhikrText').textContent=d.text;
+  $('#dhikrNote').textContent=d.audio?'🎙 بصوت أحمد':'عدّاد نصي — بانتظار صوت أحمد';
+  $('#countNum').textContent=fmt(c);
+  $('#countOf').textContent='من '+fmt(t);
+  const C=2*Math.PI*138;
+  const ring=$('#ring'); ring.style.strokeDasharray=C;
+  ring.style.strokeDashoffset=C*(1-Math.min(c/t,1));
+  $('#lifetime').textContent=fmt(lifetime);
+  $$('#targetChips .chip[data-t]').forEach(ch=>ch.classList.toggle('on',+ch.dataset.t===t));
+  $('#playBtn').textContent=playing?'⏸ إيقاف مؤقت':(c>0&&c<t?'▶ أكمل بصوت أحمد':'▶ شغّل بصوت أحمد');
+  $('#soundBtn').textContent=soundOn?'الصوت: يعمل':'الصوت: صامت';
+  $('#soundBtn').classList.toggle('on',soundOn);
+  $('#sessionBtn').classList.toggle('on',session);
+  renderList();
+}
+function save(){store.set('counts',counts);store.set('targets',targets);store.set('idx',idx);store.set('lifetime',lifetime);store.set('sound',soundOn)}
+function select(i,announce){stopAuto();idx=(i+ADHKAR.length)%ADHKAR.length;$('#virtue').classList.remove('show');save();render();
+  if(announce)toast(cur().text)}
+function stopAuto(){playing=false;clearTimeout(timer);player.pause();render()}
+function scheduleNext(delay){clearTimeout(timer);timer=setTimeout(()=>{if(playing)playRep()},delay)}
+function playRep(){
+  if(!playing)return;
+  const d=cur();
+  if(d.audio&&soundOn){
+    if(player.dataset.id!==d.id){player.src=d.audio;player.dataset.id=d.id;player.preload='auto'}
+    player.currentTime=0;
+    player.play().catch(()=>{toast('اضغط زر التشغيل مرة أخرى لبدء الصوت');stopAuto()});
+  }else{
+    clearTimeout(timer);
+    timer=setTimeout(()=>{if(playing)increment()},d.audio?900:2400);
+  }
+}
+player.addEventListener('ended',()=>{if(playing)increment()});
+function increment(){
+  const d=cur();
+  counts[d.id]=count()+1; lifetime++; save(); render();
+  if(count()>=target()){complete()}else if(playing){scheduleNext(320)}
+}
+function complete(){
+  playing=false;clearTimeout(timer);player.pause();
+  if(navigator.vibrate)navigator.vibrate([90,50,90]);
+  const v=$('#virtue');v.textContent='تقبّل الله منك ✦ '+cur().virtue;v.classList.add('show');render();
+  toast('أتممت '+fmt(target())+' — تقبّل الله');
+  if(session&&idx<ADHKAR.length-1){
+    setTimeout(()=>{select(idx+1);counts[cur().id]=0;save();render();playing=true;render();playRep()},2200);
+  }
+}
+$('#playBtn').onclick=()=>{
+  if(playing){stopAuto();return}
+  if(count()>=target()){counts[cur().id]=0;$('#virtue').classList.remove('show')}
+  playing=true;render();
+  if(cur().audio&&soundOn&&player.dataset.id===cur().id&&player.currentTime>0&&!player.ended){
+    player.play().catch(()=>playRep());
+  }else playRep();
+};
+$('#tapBtn').onclick=()=>{
+  if(count()>=target()){counts[cur().id]=0;$('#virtue').classList.remove('show');save();render();return}
+  const wasPlaying=playing; playing=false;clearTimeout(timer);player.pause();
+  increment();
+  if(wasPlaying&&count()<target()){playing=true;render();scheduleNext(250)}
+};
+$('#prevBtn').onclick=()=>select(idx-1);
+$('#nextBtn').onclick=()=>select(idx+1);
+$('#resetBtn').onclick=()=>{stopAuto();counts[cur().id]=0;$('#virtue').classList.remove('show');save();render()};
+$('#sessionBtn').onclick=()=>{session=!session;render();toast(session?'الجلسة الكاملة: سينتقل تلقائيًا للذكر التالي':'أُوقفت الجلسة الكاملة')};
+$('#soundBtn').onclick=()=>{soundOn=!soundOn;if(!soundOn)player.pause();save();render();
+  if(playing&&soundOn)playRep()};
+$$('#targetChips .chip[data-t]').forEach(ch=>ch.onclick=()=>{
+  targets[cur().id]=+ch.dataset.t;save();render()});
+$('#customTarget').addEventListener('change',e=>{
+  const v=parseInt(e.target.value,10);
+  if(v>0){targets[cur().id]=Math.min(v,100000);save();render();toast('الهدف الآن '+fmt(target()))}
+});
+
+const AYAT_KURSI='اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ';
+const SAYYID='اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك عليّ، وأبوء بذنبي فاغفر لي، فإنه لا يغفر الذنوب إلا أنت';
+const MUAAWIDHAT='قُلْ هُوَ اللَّهُ أَحَدٌ، اللَّهُ الصَّمَدُ، لَمْ يَلِدْ وَلَمْ يُولَدْ، وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ — ثم الفلق، ثم الناس';
+function azkarSet(time){
+  const m=time==='morning';
+  return [
+   {t:AYAT_KURSI,n:1,src:'آية الكرسي — البقرة ٢٥٥، من قالها حين يصبح حُفظ حتى يمسي'},
+   {t:MUAAWIDHAT,n:3,src:'الإخلاص والفلق والناس — تكفيك من كل شيء'},
+   {t:SAYYID,n:1,src:'سيد الاستغفار — رواه البخاري'},
+   {t:m?'اللهم بك أصبحنا، وبك أمسينا، وبك نحيا، وبك نموت، وإليك النشور':'اللهم بك أمسينا، وبك أصبحنا، وبك نحيا، وبك نموت، وإليك المصير',n:1,src:'رواه الترمذي'},
+   {t:m?'أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير':'أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير',n:1,src:'رواه مسلم'},
+   {t:'رضيت بالله ربًا، وبالإسلام دينًا، وبمحمدٍ ﷺ نبيًا',n:3,src:'من قالها ثلاثًا كان حقًا على الله أن يرضيه يوم القيامة'},
+   {t:'بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم',n:3,src:'لم تضره فجأة بلاء — رواه أبو داود والترمذي'},
+   {t:'حسبي الله لا إله إلا هو، عليه توكلت، وهو رب العرش العظيم',n:7,src:'كفاه الله ما أهمّه — رواه أبو داود'},
+   {t:'سبحان الله وبحمده',n:100,src:'حُطّت خطاياه وإن كانت مثل زبد البحر — متفق عليه (جرّبها بصوت أحمد في المسبحة أعلاه)'},
+  ];
+}
+let tab=(new Date().getHours()<15?'morning':'evening');
+let azProgress=store.get('azkar-'+new Date().toDateString(),{});
+function renderAzkar(){
+  $$('.tabs .chip[data-tab]').forEach(c=>c.classList.toggle('on',c.dataset.tab===tab));
+  $('#azkarList').innerHTML=azkarSet(tab).map((z,i)=>{
+    const done=azProgress[tab+i]||0, fin=done>=z.n;
+    return `<div class="zikr"><p>${z.t}</p><div class="row"><span class="src">${z.src}</span>
+      <button class="tapbtn ${fin?'done':''}" data-i="${i}">${fin?'تمّ ✓':fmt(done)+' / '+fmt(z.n)}</button></div></div>`;
+  }).join('');
+  $$('#azkarList .tapbtn').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i,z=azkarSet(tab)[i],k=tab+i;
+    azProgress[k]=Math.min((azProgress[k]||0)+1,z.n);
+    if(azProgress[k]>=z.n&&navigator.vibrate)navigator.vibrate(60);
+    store.set('azkar-'+new Date().toDateString(),azProgress);renderAzkar();
+  });
+}
+$$('.tabs .chip[data-tab]').forEach(c=>c.onclick=()=>{tab=c.dataset.tab;renderAzkar()});
+$('#resetAzkar').onclick=()=>{azProgress={};store.set('azkar-'+new Date().toDateString(),azProgress);renderAzkar();toast('بدأنا من جديد — تقبّل الله')};
+
+const MOODS=[
+ {k:'حزين',txt:'﴿لَا تَحْزَنْ إِنَّ اللَّهَ مَعَنَا﴾',ref:'سورة التوبة — الآية ٤٠',msg:'معك في حزنك قبل فرحك. قل: يا رب، وسيكفيك.'},
+ {k:'قلِق',txt:'﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾',ref:'سورة الرعد — الآية ٢٨',msg:'خذ نفسًا عميقًا، وردّد ذكرًا واحدًا ببطء… قلبك سيهدأ بإذن الله.'},
+ {k:'ممتن',txt:'﴿لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ﴾',ref:'سورة إبراهيم — الآية ٧',msg:'الحمد لله على ما كان وما سيكون. الشكر باب الزيادة.'},
+ {k:'تائب',txt:'﴿قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَىٰ أَنفُسِهِمْ لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ ۚ إِنَّ اللَّهَ يَغْفِرُ الذُّنُوبَ جَمِيعًا﴾',ref:'سورة الزمر — الآية ٥٣',msg:'باب التوبة مفتوح الآن، لا غدًا. استغفر، وابدأ صفحة جديدة.'},
+ {k:'خائف',txt:'﴿حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ﴾',ref:'سورة آل عمران — الآية ١٧٣',msg:'فوّض أمرك لمن لا يضيع عنده شيء، وامضِ مطمئنًا.'},
+ {k:'مهموم بالرزق',txt:'﴿وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا ۝ وَيَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِبُ﴾',ref:'سورة الطلاق — الآيتان ٢-٣',msg:'رزقك مكتوب، وسعيك عبادة. خذ بالأسباب وتوكّل.'},
+];
+$('#moods').innerHTML=MOODS.map((m,i)=>`<button class="chip ${i===1?'on':''}" data-i="${i}">${m.k}</button>`).join('');
+$$('#moods .chip').forEach(c=>c.onclick=()=>{
+  $$('#moods .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');
+  const m=MOODS[+c.dataset.i];
+  $('#ayaTxt').textContent=m.txt;$('#ayaRef').textContent=m.ref;$('#ayaMsg').textContent=m.msg;
+});
+
+function zakat(){
+  const money=parseFloat($('#zMoney').value)||0, gold=parseFloat($('#zGold').value)||0;
+  const box=$('#zResult');
+  if(!money){box.innerHTML='أدخل مالك لتظهر زكاتك: ربع العُشر (2.5٪) إذا بلغ النصاب وحال عليه الحول.';return}
+  const due=money*0.025;
+  if(gold>0){
+    const nisab=85*gold;
+    box.innerHTML=money>=nisab
+      ?`النصاب اليوم ≈ <b>${fmt(Math.round(nisab))}</b> جنيه، ومالك فوقه.<br>زكاتك: <b>${fmt(Math.round(due))}</b> جنيه — بارك الله لك في مالك.`
+      :`النصاب اليوم ≈ <b>${fmt(Math.round(nisab))}</b> جنيه، ومالك لم يبلغه، فلا زكاة واجبة — وصدقة التطوع بابها مفتوح دائمًا.`;
+  }else{
+    box.innerHTML=`إن بلغ مالك النصاب وحال عليه الحول، فزكاتك: <b>${fmt(Math.round(due))}</b> جنيه (2.5٪). أدخل سعر الذهب لنتأكد من النصاب.`;
+  }
+}
+$('#zMoney').addEventListener('input',zakat);
+$('#zGold').addEventListener('input',zakat);
+
+let salawat=store.get('salawat-'+new Date().toDateString(),0), salTarget=100;
+function renderSalawat(){$('#salawatNum').textContent=fmt(salawat)+' / '+fmt(salTarget)}
+$('#salawatBtn').onclick=()=>{
+  salawat++;lifetime++;store.set('salawat-'+new Date().toDateString(),salawat);save();renderSalawat();render();
+  if(salawat===salTarget){if(navigator.vibrate)navigator.vibrate([90,50,90]);toast('أتممت '+fmt(salTarget)+' صلاة على النبي ﷺ — تقبّل الله')}
+};
+$$('[data-s]').forEach(c=>c.onclick=()=>{salTarget=+c.dataset.s;$$('[data-s]').forEach(x=>x.classList.toggle('on',x===c));renderSalawat()});
+if(new Date().getDay()===5)$('#fridayNote').textContent='اليوم الجمعة ✦ «إنَّ من أفضل أيامكم يوم الجمعة، فأكثروا عليَّ من الصلاة فيه» — رواه أبو داود';
+
+async function share(){
+  const data={title:'نورٌ يبقى — أذكار بصوت أحمد',text:'أذكار بصوت أحمد، صدقة جارية — اذكره بدعوة بظهر الغيب:',url:location.href};
+  if(navigator.share){try{await navigator.share(data);return}catch(e){}}
+  try{await navigator.clipboard.writeText(data.text+' '+data.url);toast('نُسخ الرابط — شاركه ولك مثل أجر من ذكر')}
+  catch(e){toast(location.href)}
+}
+$('#shareBtn').onclick=share;$('#shareBtn2').onclick=share;
+function applyTheme(t){document.documentElement.dataset.theme=t;$('#themeBtn').textContent=t==='light'?'🌙 ليلي':'☀️ نهاري';store.set('theme',t)}
+applyTheme(store.get('theme','dark'));
+$('#themeBtn').onclick=()=>applyTheme(document.documentElement.dataset.theme==='light'?'dark':'light');
+
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const cv=$('#stars'),ctx=cv.getContext('2d');let W,H,stars=[];
+  function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;
+    stars=Array.from({length:Math.min(110,W/9)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4+.3,p:Math.random()*Math.PI*2,s:.008+Math.random()*.02}))}
+  size();addEventListener('resize',size);
+  (function draw(){
+    ctx.clearRect(0,0,W,H);
+    const light=document.documentElement.dataset.theme==='light';
+    for(const st of stars){st.p+=st.s;const a=.25+.55*Math.abs(Math.sin(st.p));
+      ctx.beginPath();ctx.arc(st.x,st.y,st.r,0,7);
+      ctx.fillStyle=light?`rgba(154,122,51,${a*.5})`:`rgba(232,207,154,${a})`;ctx.fill()}
+    requestAnimationFrame(draw);
+  })();
+})();
+
+render();renderAzkar();renderSalawat();
+</script>
+</body>
+</html>
